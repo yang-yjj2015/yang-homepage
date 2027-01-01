@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yang · 进口工业品 · 销售管理者</title>
+<meta name="description" content="Yang 的个人主页：进口工业品行业从业者、销售管理者。作品与案例、文章与记录、书单分享。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#f6f3ed;
+    --paper:#fffdf9;
+    --ink:#1c2126;
+    --ink-soft:#565e66;
+    --ink-faint:#959ca3;
+    --line:#e2dcd1;
+    --steel:#1f4e57;
+    --steel-soft:#e2eeef;
+    --copper:#b05e2a;
+    --copper-soft:#f6e7db;
+    --radius:18px;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --shadow:0 12px 32px rgba(28,33,38,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  /* 导航 */
+  header{
+    position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:rgba(246,243,237,.85);border-bottom:1px solid rgba(226,220,209,.7);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:var(--serif);font-weight:900;font-size:21px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+  .logo-mark{
+    width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--steel),#3a7d88);
+    color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+  }
+  .nav-links{display:flex;gap:17px;font-size:13.5px;color:var(--ink-soft);white-space:nowrap}
+  .nav-links a{position:relative;padding:4px 0;transition:color .2s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--copper);transition:width .25s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{font-size:13.5px;padding:9px 20px;border-radius:999px;background:var(--ink);color:#fff;transition:transform .2s,background .2s}
+  .nav-cta:hover{background:var(--steel);transform:translateY(-1px)}
+  .menu-btn{display:none;background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink);padding:6px}
+
+  /* 首屏 */
+  .hero{padding:104px 0 84px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;right:-140px;top:-120px;width:460px;height:460px;border-radius:50%;
+    background:radial-gradient(circle,rgba(31,78,87,.10),transparent 68%);pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;left:-120px;bottom:-160px;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle,rgba(176,94,42,.09),transparent 68%);pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:center;position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;color:var(--steel);
+    background:var(--steel-soft);padding:6px 15px;border-radius:999px;margin-bottom:26px;font-weight:500;
+  }
+  .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(36px,5.6vw,60px);line-height:1.25;margin-bottom:22px}
+  .hero h1 em{font-style:normal;color:var(--steel);white-space:nowrap}
+  .hero-role{font-size:15px;color:var(--copper);font-weight:500;letter-spacing:.06em;margin-bottom:16px}
+  .hero-position{
+    font-family:var(--serif);font-size:15.5px;line-height:1.9;color:var(--ink);
+    border-left:3px solid var(--copper);padding:4px 0 4px 16px;margin:0 0 22px;max-width:540px;
+  }
+  .hero-desc{font-size:16.5px;color:var(--ink-soft);max-width:540px;margin-bottom:34px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:999px;font-size:15px;font-weight:500;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:var(--steel);transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,78,87,.22)}
+  .btn-ghost{border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .hero-stats{display:flex;gap:36px;flex-wrap:wrap}
+  .stat-num{font-family:var(--serif);font-weight:900;font-size:25px;line-height:1.25;color:var(--ink)}
+  .stat-label{font-size:12.5px;color:var(--ink-faint);letter-spacing:.04em}
+
+  .id-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:var(--shadow);
+    position:relative;transform:rotate(1.5deg);transition:transform .35s;
+  }
+  .id-card:hover{transform:rotate(0) translateY(-4px)}
+  .id-card::before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1.5px dashed rgba(31,78,87,.22);border-radius:26px;z-index:-1}
+  .id-photo{
+    aspect-ratio:5/4;border-radius:18px;margin-bottom:20px;position:relative;overflow:hidden;
+    background:linear-gradient(140deg,#173d46 0%,#1f4e57 48%,#b05e2a 135%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .id-photo span{font-family:var(--serif);font-size:72px;font-weight:900;color:#fff;letter-spacing:.04em;position:relative;z-index:1}
+  .id-photo::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.045) 22px 23px),
+               radial-gradient(circle at 78% 20%,rgba(255,255,255,.25),transparent 42%);
+  }
+  .id-name{font-family:var(--serif);font-size:22px;font-weight:700}
+  .id-title{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+  .id-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:12px;padding:4px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-soft)}
+
+  /* 区块 */
+  section{padding:76px 0;scroll-margin-top:66px}
+  .sec-head{margin-bottom:40px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .sec-kicker{font-size:12px;letter-spacing:.22em;color:var(--copper);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+  .sec-title{font-family:var(--serif);font-size:clamp(26px,3.4vw,35px);font-weight:900;line-height:1.3}
+  .sec-sub{color:var(--ink-soft);font-size:14.5px;max-width:460px}
+
+  /* 关于我 */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px}
+  .about-text p{color:var(--ink-soft);font-size:15.5px;margin-bottom:18px}
+  .about-text p strong{color:var(--ink);font-weight:700}
+  .quote{border-left:3px solid var(--copper);padding:6px 0 6px 20px;margin:26px 0;font-family:var(--serif);font-size:18px;color:var(--ink);line-height:1.9}
+  .beliefs{display:flex;flex-direction:column;gap:16px}
+  .belief{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;display:flex;gap:16px;align-items:flex-start;transition:transform .25s,box-shadow .25s}
+  .belief:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .belief-no{font-family:var(--serif);font-weight:900;font-size:22px;color:var(--copper);line-height:1.3;flex-shrink:0}
+  .belief b{display:block;font-size:15.5px;margin-bottom:4px}
+  .belief span{font-size:13.5px;color:var(--ink-soft);line-height:1.75}
+
+  /* 专业领域 */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cdd8d8}
+  .card-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--steel-soft);color:var(--steel);font-size:19px;margin-bottom:18px}
+  .card h3{font-family:var(--serif);font-size:19px;margin-bottom:9px}
+  .card p{font-size:14.5px;color:var(--ink-soft);flex:1}
+  .card-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .card-tags span{font-size:12px;color:var(--steel);background:var(--steel-soft);padding:3px 11px;border-radius:999px}
+
+  /* 案例 */
+  .case-list{display:flex;flex-direction:column;gap:18px}
+  .case{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;
+    display:grid;grid-template-columns:56px 1fr;gap:22px;transition:transform .25s,box-shadow .25s;
+  }
+  .case:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .case-no{font-family:var(--serif);font-weight:900;font-size:30px;color:var(--copper);line-height:1.2}
+  .case h3{font-family:var(--serif);font-size:19px;margin-bottom:8px}
+  .case p{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px}
+  .case-meta{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--ink-soft)}
+  .case-meta b{color:var(--ink);font-weight:500}
+
+  /* 文章 */
+  .posts{border-top:1px solid var(--line)}
+  .post{display:grid;grid-template-columns:96px 1fr auto;gap:24px;align-items:center;padding:24px 6px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+  .post:hover{background:rgba(255,253,249,.85);padding-left:16px}
+  .post-date{font-size:12.5px;color:var(--ink-faint);letter-spacing:.04em}
+  .post-date b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:700;line-height:1.25}
+  .post h3{font-size:17px;font-weight:500;margin-bottom:4px;transition:color .2s}
+  .post:hover h3{color:var(--steel)}
+  .post p{font-size:13.5px;color:var(--ink-soft)}
+  .post-arrow{font-size:18px;color:var(--ink-faint);transition:transform .2s,color .2s}
+  .post:hover .post-arrow{transform:translateX(4px);color:var(--steel)}
+
+  /* 书单 */
+  .books{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .book{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;
+    display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;
+  }
+  .book:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .book-spine{width:38px;height:6px;border-radius:999px;background:var(--copper);margin-bottom:16px}
+  .book:nth-child(3n+2) .book-spine{background:var(--steel)}
+  .book:nth-child(3n) .book-spine{background:#8a7a5c}
+  .book h3{font-family:var(--serif);font-size:17.5px;line-height:1.45;margin-bottom:4px}
+  .book .author{font-size:12.5px;color:var(--ink-faint);margin-bottom:12px}
+  .book p{font-size:13.5px;color:var(--ink-soft);line-height:1.75;flex:1}
+
+  /* 家庭教育 */
+  .parenting-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
+  .parenting-text p{color:var(--ink-soft);font-size:15.5px;margin-bottom:18px}
+  .parenting-text p strong{color:var(--ink);font-weight:700}
+  .parenting-quote{border-left:3px solid var(--steel);padding:6px 0 6px 20px;margin:26px 0 0;font-family:var(--serif);font-size:18px;color:var(--ink);line-height:1.9}
+  .parenting-cards{display:flex;flex-direction:column;gap:16px}
+  .pcard{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 24px;
+    display:grid;grid-template-columns:54px 1fr;gap:18px;align-items:start;transition:transform .25s,box-shadow .25s;
+  }
+  .pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .pcard-icon{
+    width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+    background:var(--copper-soft);color:var(--copper);font-family:var(--serif);font-size:20px;font-weight:900;
+  }
+  .pcard:nth-child(2) .pcard-icon{background:var(--steel-soft);color:var(--steel)}
+  .pcard h3{font-family:var(--serif);font-size:18px;margin-bottom:6px}
+  .pcard p{font-size:14.5px;color:var(--ink-soft);line-height:1.75}
+
+  /* 视频记录 */
+  .video-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:54px 0 22px}
+  .video-head h3{font-family:var(--serif);font-size:22px;font-weight:900}
+  .video-head span{font-size:13.5px;color:var(--ink-soft)}
+  .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .video-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+  }
+  .video-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .video-cover{
+    aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#1f4e57 0%,#2f6c73 55%,#b05e2a 130%);
+  }
+  .video-card:nth-child(2) .video-cover{background:linear-gradient(135deg,#b05e2a 0%,#c9814f 55%,#1f4e57 130%)}
+  .video-card:nth-child(3) .video-cover{background:linear-gradient(135deg,#3d5a52 0%,#5f7f72 55%,#b05e2a 130%)}
+  .video-cover::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 80% 18%,rgba(255,255,255,.22),transparent 45%);
+  }
+  .play-btn{
+    width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:4px;position:relative;z-index:1;
+    transition:transform .25s;
+  }
+  .video-card:hover .play-btn{transform:scale(1.08)}
+  .video-tag{
+    position:absolute;left:12px;top:12px;font-size:11px;color:#fff;background:rgba(0,0,0,.28);
+    padding:3px 10px;border-radius:999px;z-index:1;letter-spacing:.04em;
+  }
+  .video-body{padding:18px 20px 20px}
+  .video-body h4{font-family:var(--serif);font-size:16.5px;line-height:1.5;margin-bottom:6px}
+  .video-body p{font-size:12.5px;color:var(--ink-faint)}
+
+  /* 联系 */
+  .contact{background:var(--ink);color:#fff;border-radius:28px;padding:56px 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+  .contact::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(176,94,42,.38),transparent 68%)}
+  .contact h2{font-family:var(--serif);font-size:clamp(26px,3.2vw,34px);font-weight:900;margin-bottom:14px;line-height:1.35}
+  .contact p{color:rgba(255,255,255,.68);font-size:14.5px;max-width:420px}
+  .contact-list{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+  .contact-item{
+    display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+    padding:13px 16px;border-radius:14px;font-size:14.5px;transition:background .2s,transform .2s;
+  }
+  .contact-item:hover{background:rgba(255,255,255,.13);transform:translateX(4px)}
+  .ci-icon{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+  .ci-main{flex:1;min-width:0}
+  .ci-main small{display:block;font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.4}
+  .ci-main span{line-height:1.45;word-break:break-all}
+  .copy-btn{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12px;
+    padding:5px 12px;border-radius:999px;cursor:pointer;flex-shrink:0;transition:background .2s;font-family:var(--sans);
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.22)}
+  .copy-btn.done{background:var(--copper);border-color:var(--copper)}
+
+  /* 二维码卡片 */
+  .qr-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px}
+  .qr-card{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:18px;
+    padding:16px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;
+    transition:background .2s,transform .2s;
+  }
+  .qr-card:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+  .qr-box{
+    width:132px;height:132px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;position:relative;
+  }
+  .qr-box img{width:100%;height:100%;object-fit:contain;display:block}
+  .qr-tip{
+    font-size:12px;color:#8b9298;text-align:center;line-height:1.5;padding:0 10px;
+    border:1.5px dashed #cfd5d8;border-radius:10px;width:104px;height:104px;display:flex;align-items:center;justify-content:center;
+  }
+  .qr-card b{font-size:14px;font-weight:500;margin-top:6px}
+  .qr-sub{font-size:11.5px;color:rgba(255,255,255,.5);text-align:center}
+
+  footer{padding:34px 0 44px;text-align:center;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:40px}
+  footer .foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-bottom:12px}
+  footer .foot-links a:hover{color:var(--ink)}
+
+  /* 滚动显现 */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero-grid,.about-grid,.parenting-grid,.contact{grid-template-columns:1fr}
+    .hero{padding:64px 0 52px}
+    .cards,.books,.video-grid{grid-template-columns:1fr}
+    .id-card{max-width:340px;margin:0 auto}
+    .contact{padding:42px 26px}
+    .nav-links{position:absolute;top:66px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 28px 16px;display:none}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 0;border-bottom:1px solid rgba(226,220,209,.6)}
+    .menu-btn{display:block}
+    .nav-cta{display:none}
+    .post{grid-template-columns:68px 1fr;gap:14px}
+    .post-arrow{display:none}
+    .post-date b{font-size:19px}
+    .case{grid-template-columns:1fr;gap:8px}
+    .case-no{font-size:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">Y</span>Yang</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">关于我</a>
+      <a href="#expertise">专业领域</a>
+      <a href="#cases">作品与案例</a>
+      <a href="#posts">文章与记录</a>
+      <a href="#books">书单</a>
+      <a href="#parenting">家庭日常视频记录和教育</a>
+      <a href="#contact">联系我</a>
+    </nav>
+    <a class="nav-cta" href="#contact">打个招呼</a>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">记录 · 思考 · 行动</span>
+      <h1>你好，我是 <em>Yang</em></h1>
+      <div class="hero-role">进口工业品行业从业者 · 销售管理者</div>
+      <p class="hero-position">一个进口工业品销售管理者的工作笔记与生活记录：项目案例、销售思考、每周一文、书单，还有家庭日常。</p>
+      <p class="hero-desc">在进口工业品行业做销售与管理，把复杂的设备与方案讲成客户听得懂的价值；也在带团队的过程中，把反思、总结和行动一点点落到日常。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#cases">看看我的案例</a>
+        <a class="btn btn-ghost" href="#contact">联系我</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">进口工业品</div><div class="stat-label">深耕的行业方向</div></div>
+        <div><div class="stat-num">销售管理</div><div class="stat-label">带团队 · 跟项目 · 重过程</div></div>
+        <div><div class="stat-num">持续记录</div><div class="stat-label">案例 · 文章 · 书单</div></div>
+      </div>
+    </div>
+    <div class="id-card">
+      <div class="id-photo"><span>Y</span></div>
+      <div class="id-name">Yang</div>
+      <div class="id-title">进口工业品行业 · 销售管理者</div>
+      <div class="id-tags">
+        <span class="tag">#进口工业品</span><span class="tag">#销售管理</span><span class="tag">#持续阅读</span><span class="tag">#育儿心得</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 关于我 ===== -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">About</div>
+        <h2 class="sec-title">关于我</h2>
+      </div>
+      <p class="sec-sub">一个在工业品销售一线工作、也持续反思的人。</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>我是 <strong>Yang</strong>，在<strong>进口工业品行业</strong>做销售与管理工作。日常打交道的是设备、参数、交期和客户的生产现场——把海外产品的价值准确传回国内客户，再把客户真实的需求带回团队。</p>
+        <p>做销售这些年，越往后越觉得：成交靠的不是话术，而是<strong>对客户业务的理解、对过程的掌控，以及一次次复盘后的改进</strong>。带团队之后，这份体会就更深了——每个人的成长，都要靠一个个小目标、一次次刻意练习堆出来。</p>
+        <div class="quote">“反思 + 总结 + 行动，把过程走好，结果自然不会太差。”</div>
+        <p>这个网站用来存放三样东西：做过的<strong>作品与案例</strong>、平时写下的<strong>文章与记录</strong>，以及读过的<strong>书</strong>。工作之外，我也是一位 <strong>6 岁孩子的爸爸</strong>，爱读书，也在陪孩子长大的过程里积累了不少教育心得。写给客户和朋友看，也写给自己看。</p>
+      </div>
+      <div class="beliefs">
+        <div class="belief reveal">
+          <div class="belief-no">01</div>
+          <div><b>记录 + 思考</b><span>遇到一个问题和新的认知，先停下来问自己：记录了吗？思考了吗？找到答案了吗？</span></div>
+        </div>
+        <div class="belief reveal">
+          <div class="belief-no">02</div>
+          <div><b>拆解目标</b><span>总目标下面还有子目标、子目标下面还有子目标。抓住过程，才有持续的满足感。</span></div>
+        </div>
+        <div class="belief reveal">
+          <div class="belief-no">03</div>
+          <div><b>刻意练习</b><span>不靠意志力硬扛，靠拆小动作、一步一步修正，把正确的方法练成习惯。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 专业领域 ===== -->
+<section id="expertise" style="background:rgba(255,253,249,.6);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Expertise</div>
+        <h2 class="sec-title">专业领域</h2>
+      </div>
+      <p class="sec-sub">我在工作中持续投入、也最愿意分享的几个方面。</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-icon">◆</div>
+        <h3>进口工业品销售</h3>
+        <p>熟悉进口工业品的销售流程：客户开发、需求挖掘、选型沟通、方案报价到交付跟进，把海外产品的价值讲清楚、把风险讲明白。</p>
+        <div class="card-tags"><span>客户开发</span><span>方案沟通</span><span>项目跟进</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">✦</div>
+        <h3>大客户经营</h3>
+        <p>工业品生意周期长、决策链长。习惯从客户的生产节拍和业务痛点出发，建立长期信任，而不是做一锤子买卖。</p>
+        <div class="card-tags"><span>需求洞察</span><span>关系维护</span><span>长期合作</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">❖</div>
+        <h3>销售团队管理</h3>
+        <p>带团队靠的不是催，而是把目标拆细、把方法讲透、把过程盯住：陪访、复盘、经验分享，让每个人都有可执行的下一步。</p>
+        <div class="card-tags"><span>目标拆解</span><span>陪访复盘</span><span>团队培养</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">◇</div>
+        <h3>渠道与供应链协同</h3>
+        <p>进口业务涉及厂家、报关、物流、交期等多个环节。习惯把跨环节的信息拉直，让客户对交期和售后有确定感。</p>
+        <div class="card-tags"><span>交期协同</span><span>售后对接</span><span>流程拉通</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 作品与案例 ===== -->
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Cases &amp; Works</div>
+        <h2 class="sec-title">作品与案例</h2>
+      </div>
+      <p class="sec-sub">真实项目中的做法与结果，供同行参考，也供客户了解我的工作方式。</p>
+    </div>
+    <div class="case-list">
+      <article class="case reveal">
+        <div class="case-no">01</div>
+        <div>
+          <h3>进口设备项目的全流程跟单</h3>
+          <p>从客户第一次技术交流开始，到选型、报价、合同、交期协调与现场交付，全程跟进一个进口设备项目。核心动作是把客户的真实工况问清楚，再和厂家逐项确认，避免交付阶段的意外。</p>
+          <div class="case-meta"><span>角色：<b>项目负责人</b></span><span>关键词：<b>选型沟通 · 交期管控 · 交付落地</b></span></div>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="case-no">02</div>
+        <div>
+          <h3>重点客户的长期经营</h3>
+          <p>把一次性的询盘变成持续采购的长期客户。做法不复杂：定期回访使用情况、主动提醒易损件和保养节点、在客户扩产时提前参与方案讨论。</p>
+          <div class="case-meta"><span>角色：<b>客户经理</b></span><span>关键词：<b>客户信任 · 复购 · 需求预警</b></span></div>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="case-no">03</div>
+        <div>
+          <h3>销售团队的复盘机制</h3>
+          <p>带着团队把「陪访—复盘—改进」做成固定动作：每次重点跟进后，一起回看客户真正在意的是什么、哪句话讲错了、下一次怎么改。把个人经验变成团队都能用的方法。</p>
+          <div class="case-meta"><span>角色：<b>销售管理者</b></span><span>关键词：<b>陪访 · 复盘 · 团队成长</b></span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 文章与记录 ===== -->
+<section id="posts" style="background:rgba(255,253,249,.6);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Writing</div>
+        <h2 class="sec-title">文章与记录</h2>
+      </div>
+      <p class="sec-sub">记录当下的思考：工作方法、行业观察，以及日常的一点体会。<br><span style="color:var(--copper);font-weight:500">每周更新一篇工作与生活的记录。</span></p>
+    </div>
+    <div class="posts reveal">
+      <a class="post" href="#contact">
+        <div class="post-date">2027<b>01.01</b></div>
+        <div>
+          <h3>你不知道的东西，恰恰是你不会去学的</h3>
+          <p>你需要学习的东西，恰恰是你不知道的东西，而正因为你不知道，所以你根本不会去学习它，甚至意识不到它的存在。持续的学习可以让我们获得源源不断的知识，更能一点一点扩展我们的认知边界，让我们不再被自己的认知束缚，看到越来越多原本看不见的东西。</p>
+        </div>
+        <div class="post-arrow">→</div>
+      </a>
+      <a class="post" href="#contact">
+        <div class="post-date">2026<b>12.20</b></div>
+        <div>
+          <h3>反思 + 总结 + 行动：一年下来，真正有用的是什么</h3>
+          <p>年底做总结时，我为什么不再谈意志力，而开始谈过程和小目标。</p>
+        </div>
+        <div class="post-arrow">→</div>
+      </a>
+      <a class="post" href="#contact">
+        <div class="post-date">2026<b>11.05</b></div>
+        <div>
+          <h3>工业品销售里，客户最在意的往往不是价格</h3>
+          <p>一次项目复盘的体会：把不确定讲清楚，比把价格讲低更有说服力。</p>
+        </div>
+        <div class="post-arrow">→</div>
+      </a>
+      <a class="post" href="#contact">
+        <div class="post-date">2026<b>09.18</b></div>
+        <div>
+          <h3>带团队之后才明白：过程比终点更能让人满足</h3>
+          <p>目标拆成子目标之后，团队的状态发生了什么变化。</p>
+        </div>
+        <div class="post-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 书单 ===== -->
+<section id="books">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Bookshelf</div>
+        <h2 class="sec-title">我的书单</h2>
+      </div>
+      <p class="sec-sub">影响过我的几本书：财富与思维、专业能力、销售、行业认知，还有做父母这件事。</p>
+    </div>
+    <div class="books">
+      <article class="book reveal">
+        <div class="book-spine"></div>
+        <h3>《纳瓦尔宝典》</h3>
+        <div class="author">埃里克·乔根森</div>
+        <p>关于财富、判断力和幸福的思考。很多句子会让你停下来，重新想一想自己在追求什么。</p>
+      </article>
+      <article class="book reveal">
+        <div class="book-spine"></div>
+        <h3>《刻意练习》</h3>
+        <div class="author">安德斯·艾利克森</div>
+        <p>能力不是靠时间堆出来的，而是靠有目标、有反馈的练习练出来的。进步的方法比努力本身更重要。</p>
+      </article>
+      <article class="book reveal">
+        <div class="book-spine"></div>
+        <h3>《反直觉销售》</h3>
+        <div class="author">科林·戈金斯 &amp; 加勒特·布朗</div>
+        <p>顶级销售不是强势推销，而是做真实的自己、坦诚合作、敢于承认「不知道」。和工业品项目式销售很对路。</p>
+      </article>
+      <article class="book reveal">
+        <div class="book-spine"></div>
+        <h3>《芯片战争》</h3>
+        <div class="author">克里斯·米勒</div>
+        <p>一部半导体产业发展史。做进口工业品，理解全球供应链和技术竞争，这本书给了一个很有厚度的视角。</p>
+      </article>
+      <article class="book reveal">
+        <div class="book-spine"></div>
+        <h3>《家庭的觉醒》</h3>
+        <div class="author">沙法丽·萨巴瑞</div>
+        <p>教育的起点不是改变孩子，而是觉察自己。做父母的人都值得读一读，先安顿好自己，再陪伴孩子。</p>
+      </article>
+      <article class="book reveal">
+        <div class="book-spine"></div>
+        <h3>《重塑杏仁核》</h3>
+        <div class="author">凯瑟琳·M. 皮特曼</div>
+        <p>从脑科学看焦虑的根源：读懂杏仁核的运作方式，用睡眠、运动和认知的方法把它慢慢“调安静”。情绪稳了，工作和家庭都更从容。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 家庭日常视频记录和教育 ===== -->
+<section id="parenting" style="background:rgba(255,253,249,.6);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Family</div>
+        <h2 class="sec-title">家庭日常视频记录和教育</h2>
+      </div>
+      <p class="sec-sub">工作之外的另一重身份：一位 6 岁孩子的爸爸。这里用视频和文字记录家庭日常，也分享教育孩子的心得。</p>
+    </div>
+    <div class="parenting-grid">
+      <div class="parenting-text reveal">
+        <p>我是一个 <strong>6 岁孩子的爸爸</strong>。陪孩子长大的这几年，越来越觉得：教育孩子不是「管」，而是一起成长。孩子身上发生的每一件小事，其实都在照见我们自己。</p>
+        <p>因为自己爱读书，我也习惯从书里找答案、找方法：儿童发展、亲子沟通、习惯养成——读到好内容，先在自己家里试一试，有效的留下来，没用的就放下。</p>
+        <p>这些年积累了一些<strong>实实在在的经验和心得</strong>，愿意分享给同样在带孩子、做父母的朋友。</p>
+        <div class="parenting-quote">“先把自己变成更好的父母，孩子自然会跟着长大。”</div>
+      </div>
+      <div class="parenting-cards">
+        <div class="pcard reveal">
+          <div class="pcard-icon">读</div>
+          <div>
+            <h3>亲子共读</h3>
+            <p>每天固定一段共读时间，不追求读多少，而是让孩子觉得读书是一件愉快的事。选书尊重孩子的兴趣，也慢慢把好故事带给他。</p>
+          </div>
+        </div>
+        <div class="pcard reveal">
+          <div class="pcard-icon">习</div>
+          <div>
+            <h3>习惯与规则</h3>
+            <p>6 岁的孩子正处在习惯养成的关键期。把大道理拆成小动作：规律作息、自己收玩具、说到做到——大人先做到，孩子才学得会。</p>
+          </div>
+        </div>
+        <div class="pcard reveal">
+          <div class="pcard-icon">心</div>
+          <div>
+            <h3>情绪与沟通</h3>
+            <p>先接住情绪，再处理事情。少讲道理多倾听，孩子闹脾气的时候，蹲下来问一句「你现在是不是很难过？」往往比一百句说教都管用。</p>
+          </div>
+        </div>
+        <div class="pcard reveal">
+          <div class="pcard-icon">行</div>
+          <div>
+            <h3>陪伴与示范</h3>
+            <p>父母的日常就是孩子的榜样。我读书、我复盘、我认真对待工作，孩子都会看在眼里。想让孩子成为什么样的人，先让自己朝那个方向走。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 视频记录 -->
+    <div class="video-head reveal">
+      <h3>日常视频记录</h3>
+      <span>用镜头记下孩子和家里的真实瞬间</span>
+    </div>
+    <div class="video-grid">
+      <a class="video-card reveal" href="https://v.douyin.com/k2f3LsUbHlw/" target="_blank" rel="noopener noreferrer">
+        <div class="video-cover"><span class="video-tag">视频 01 · 抖音</span><span class="play-btn">▶</span></div>
+        <div class="video-body">
+          <h4>一起和孩子探索无人机</h4>
+          <p>点击观看 · 抖音</p>
+        </div>
+      </a>
+      <a class="video-card reveal" href="#contact">
+        <div class="video-cover"><span class="video-tag">视频 02</span><span class="play-btn">▶</span></div>
+        <div class="video-body">
+          <h4>标题待填：一起立规矩、一起守规矩</h4>
+          <p>视频号 / 抖音链接待添加</p>
+        </div>
+      </a>
+      <a class="video-card reveal" href="#contact">
+        <div class="video-cover"><span class="video-tag">视频 03</span><span class="play-btn">▶</span></div>
+        <div class="video-body">
+          <h4>标题待填：孩子闹情绪时，我们先做什么</h4>
+          <p>视频号 / 抖音链接待添加</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <h2>扫码加个微信</h2>
+        <p>一起学习，一起成长，一起合作。</p>
+        <div class="qr-row">
+          <div class="qr-card">
+            <div class="qr-box" id="qrWechat">
+              <span class="qr-tip">微信二维码</span>
+            </div>
+            <b>微信</b>
+            <span class="qr-sub">扫码加我好友</span>
+          </div>
+          <div class="qr-card">
+            <div class="qr-box" id="qrOfficial">
+              <span class="qr-tip">公众号二维码</span>
+            </div>
+            <b>微信公众号</b>
+            <span class="qr-sub">扫码关注 · ID：gh_20451393a84d</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item">
+          <span class="ci-icon">☎</span>
+          <span class="ci-main"><small>电话（点击显示）</small><span id="phoneText">••• •••• ••••</span></span>
+          <button class="copy-btn" type="button" id="phoneBtn">显示</button>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">◈</span>
+          <span class="ci-main"><small>微信公众号 ID</small><span>gh_20451393a84d</span></span>
+          <button class="copy-btn" type="button" data-copy="gh_20451393a84d">复制</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="#about">关于我</a><a href="#expertise">专业领域</a><a href="#cases">作品与案例</a><a href="#posts">文章与记录</a><a href="#books">书单</a><a href="#parenting">家庭日常视频记录和教育</a><a href="#contact">联系我</a>
+    </div>
+    <div>© <span id="year"></span> Yang · 一步一个脚印地前行</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // 移动端菜单
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // 滚动显现
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // 电话点击显示
+  const phoneBtn = document.getElementById('phoneBtn');
+  const phoneText = document.getElementById('phoneText');
+  if (phoneBtn) {
+    let shown = false;
+    phoneBtn.addEventListener('click', () => {
+      if (!shown) {
+        shown = true;
+        phoneText.innerHTML = '150 2253 5437';
+        phoneBtn.textContent = '拨打';
+        return;
+      }
+      window.location.href = 'tel:15022535437';
+    });
+  }
+
+  // 复制按钮
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const text = btn.dataset.copy;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        }
+        btn.textContent = '已复制'; btn.classList.add('done');
+        setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
+      } catch (err) {
+        btn.textContent = '长按复制';
+      }
+    });
+  });
+</script>
+</body>
+</html>
