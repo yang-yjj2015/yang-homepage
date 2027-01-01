@@ -192,22 +192,47 @@
   .filter-chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
   .shelf-search{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-family:var(--sans);color:var(--ink);width:210px;outline:none;transition:border-color .2s}
   .shelf-search:focus{border-color:var(--steel)}
-  .shelf-group{margin-top:28px}
-  .shelf-group-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-  .shelf-group-head b{font-family:var(--serif);font-size:18px}
-  .shelf-group-head small{font-size:12.5px;color:var(--ink-faint)}
-  .shelf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .shelf-book{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:19px 18px 15px 22px;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:168px;transition:transform .25s,box-shadow .25s,border-color .25s}
-  .shelf-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--bc,var(--copper))}
-  .shelf-book:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cdd8d8}
-  .shelf-book:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
-  .shelf-cat{font-size:11.5px;color:var(--bc,var(--copper));font-weight:700;letter-spacing:.05em;margin-bottom:7px}
-  .shelf-book h4{font-family:var(--serif);font-size:16.5px;line-height:1.45;margin-bottom:3px}
-  .shelf-author{font-size:12px;color:var(--ink-faint);margin-bottom:9px}
-  .shelf-note{font-size:13px;color:var(--ink-soft);line-height:1.7;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .shelf-note-empty{flex:1}
-  .shelf-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11.5px;color:var(--ink-faint)}
-  .shelf-stars{color:var(--copper);letter-spacing:1px;font-size:12px}
+  .chip-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px;opacity:.9}
+  .filter-chip.active .chip-dot{box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+  .shelf-group{margin-top:32px}
+  .shelf-group-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+  .shelf-group-head b{font-family:var(--serif);font-size:19px;font-weight:900;line-height:1.3}
+  .shelf-group-head small{font-size:12.5px;color:var(--ink-faint);letter-spacing:.03em}
+  .shelf-group-head::after{content:"";flex:1;height:1px;align-self:center;background:linear-gradient(90deg,var(--line),transparent)}
+  /* 正在读：封面朝外 */
+  .shelf-now{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:4px 26px 20px}
+  .now-book{display:flex;align-items:center;gap:20px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;cursor:pointer;font-family:var(--sans);color:var(--ink);position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .now-book:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cdd8d8}
+  .now-book:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+  .now-cover{position:relative;display:flex;flex-direction:column;flex:0 0 110px;height:148px;border-radius:3px 7px 7px 3px;padding:17px 8px 12px 16px;color:#fff;background:linear-gradient(140deg,rgba(255,255,255,.24),rgba(255,255,255,0) 48%),var(--bc,#7b8288);box-shadow:5px 9px 16px rgba(28,33,38,.22),inset 0 0 0 1px rgba(255,255,255,.16)}
+  .now-cover::before{content:"";position:absolute;inset:7px 7px 7px 12px;border:1px solid rgba(255,255,255,.32);border-radius:2px;pointer-events:none}
+  .now-cover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:3px 0 0 3px;background:rgba(0,0,0,.16)}
+  .now-cover-cat{font-size:9.5px;letter-spacing:.16em;opacity:.85;margin-bottom:4px;position:relative;z-index:1}
+  .now-cover-title{position:relative;z-index:1;flex:1;display:flex;align-items:center;font-family:var(--serif);font-weight:700;font-size:16px;line-height:1.42;overflow:hidden}
+  .now-cover-author{position:relative;z-index:1;font-size:9px;line-height:1.35;opacity:.82;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+  .now-badge{position:absolute;top:-8px;right:-8px;z-index:2;background:var(--copper);color:#fff;font-size:10.5px;letter-spacing:.08em;padding:3px 9px;border-radius:999px;box-shadow:0 4px 10px rgba(176,94,42,.35)}
+  .now-info{min-width:0;flex:1;display:flex;flex-direction:column}
+  .now-kicker{font-size:11.5px;color:var(--copper);font-weight:700;letter-spacing:.06em;margin-bottom:3px}
+  .now-title{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.4;margin-bottom:2px}
+  .now-author{font-size:12.5px;color:var(--ink-faint);margin-bottom:8px}
+  .now-meta,.now-note{font-size:12px;color:var(--ink-soft);line-height:1.7}
+  .now-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .now-more{font-size:12px;color:var(--copper);margin-top:7px;display:inline-flex;align-items:center;gap:4px}
+  /* 已读完：竖排书脊 */
+  .spines-scroll{overflow-x:auto;overflow-y:hidden;padding-top:2px;scrollbar-width:thin;scrollbar-color:#d2c3b0 transparent}
+  .spines-scroll::-webkit-scrollbar{height:6px}
+  .spines-scroll::-webkit-scrollbar-thumb{background:#d5c6b2;border-radius:999px}
+  .spines-row{display:flex;align-items:flex-end;gap:6px;padding:24px 26px 0;min-width:max-content}
+  .spine{position:relative;flex:0 0 auto;width:var(--sw,58px);height:var(--sh,236px);border:0;border-radius:3px 3px 1px 1px;cursor:pointer;padding:15px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-family:var(--sans);background:linear-gradient(90deg,rgba(255,255,255,.2) 0,rgba(255,255,255,0) 20%,rgba(0,0,0,.06) 80%,rgba(0,0,0,.22) 100%),var(--bc,#7b8288);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),2px 4px 8px rgba(28,33,38,.14);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .25s}
+  .spine::before,.spine::after{content:"";position:absolute;left:8px;right:8px;height:1px;background:rgba(255,255,255,.35)}
+  .spine::before{top:8px}
+  .spine::after{bottom:8px}
+  .spine:hover{transform:translateY(-12px);box-shadow:0 14px 22px -6px rgba(28,33,38,.35);filter:saturate(1.08);z-index:2}
+  .spine:focus-visible{outline:2px solid var(--steel);outline-offset:3px;transform:translateY(-12px);z-index:2}
+  .spine-title{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--serif);font-weight:700;font-size:14px;line-height:1.5;letter-spacing:.08em;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.16);margin:auto 0}
+  .spine-author{font-size:9.5px;line-height:1.3;color:rgba(255,255,255,.8);text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-all}
+  .shelf-plank{position:relative;height:15px;border-radius:2px;background:linear-gradient(180deg,#d6b892 0%,#b68f65 42%,#8c6844 100%);box-shadow:0 13px 18px -10px rgba(60,40,20,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+  .shelf-plank::before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#e3c8a5,#c8a57b);opacity:.92}
   .shelf-empty{text-align:center;color:var(--ink-soft);font-size:14px;padding:28px;border:1px dashed var(--line);border-radius:16px;margin-top:22px}
   .book-modal{position:fixed;inset:0;z-index:95;background:rgba(28,33,38,.5);display:none;align-items:center;justify-content:center;padding:24px}
   .book-modal.open{display:flex}
@@ -367,12 +392,16 @@
     .essay-arrow{display:none}
     .essay-date b{font-size:19px}
     .essay-modal-card{padding:36px 24px 28px}
-    .shelf-grid{grid-template-columns:repeat(2,1fr)}
+    .shelf-now{grid-template-columns:1fr;padding:4px 2px 20px}
     .shelf-search{width:100%}
     .book-modal-card{padding:36px 24px 28px}
   }
   @media (max-width:560px){
-    .shelf-grid{grid-template-columns:1fr}
+    .now-book{gap:14px;padding:14px}
+    .now-cover{flex-basis:96px;height:130px;padding:14px 7px 10px 14px}
+    .now-cover-title{font-size:14.5px}
+    .now-title{font-size:16.5px}
+    .spines-row{padding:20px 16px 0;gap:5px}
   }
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
@@ -985,22 +1014,47 @@
       if (!q) return true;
       return [b.title, b.author, b.cat, b.note, b.quote].join(' ').toLowerCase().indexOf(q) !== -1;
     }
-    function card(item) {
+    const plainTitle = (t) => String(t || '').replace(/^《/, '').replace(/》$/, '');
+    function nowCard(item) {
       const b = item.b;
       const color = CAT_COLOR[b.cat] || CAT_COLOR['其他'];
-      const statusTag = b.status === '在读' ? ' · 在读' : '';
-      return '<div class="shelf-book" role="button" tabindex="0" data-shelf-book="' + item.i + '" style="--bc:' + color + '">' +
-        '<div class="shelf-cat">' + esc(b.cat || '其他') + statusTag + '</div>' +
-        '<h4>' + esc(b.title) + '</h4>' +
-        (b.author ? '<div class="shelf-author">' + esc(b.author) + '</div>' : '<div class="shelf-author"></div>') +
-        (b.note ? '<p class="shelf-note">' + esc(b.note) + '</p>' : '<div class="shelf-note-empty"></div>') +
-        '<div class="shelf-foot"><span>' + esc(b.date || '') + (b.status === '在读' ? ' 在读' : ' 读完') + '</span><span class="shelf-stars">' + stars(b.rating) + '</span></div>' +
-        '</div>';
+      const t = plainTitle(b.title);
+      const tip = [b.title, b.author, b.cat].filter(Boolean).join(' · ');
+      return '<button type="button" class="now-book" data-shelf-book="' + item.i + '" aria-label="' + esc(tip) + '">' +
+        '<span class="now-cover" style="--bc:' + color + '">' +
+          '<span class="now-badge">在读</span>' +
+          '<span class="now-cover-cat">' + esc(b.cat || '其他') + '</span>' +
+          '<span class="now-cover-title">' + esc(t) + '</span>' +
+          (b.author ? '<span class="now-cover-author">' + esc(b.author) + '</span>' : '') +
+        '</span>' +
+        '<span class="now-info">' +
+          '<span class="now-kicker">' + esc(b.cat || '其他') + ' · 在读</span>' +
+          '<span class="now-title">' + esc(b.title) + '</span>' +
+          (b.author ? '<span class="now-author">' + esc(b.author) + '</span>' : '') +
+          (b.note ? '<span class="now-note">' + esc(b.note) + '</span>' : '<span class="now-meta">' + esc(b.date ? b.date + ' 起读' : '正在读') + '</span>') +
+          '<span class="now-more">翻开看看 <span aria-hidden="true">→</span></span>' +
+        '</span>' +
+      '</button>';
     }
-    function groupHtml(label, sub, items) {
+    function spineBook(item) {
+      const b = item.b;
+      const color = CAT_COLOR[b.cat] || CAT_COLOR['其他'];
+      const t = plainTitle(b.title);
+      const h = Math.max(226 + ((item.i * 7) % 20), Math.round(62 + t.length * 15.5));
+      const w = 54 + (item.i % 4) * 4;
+      const tip = [b.title, b.author, b.cat].filter(Boolean).join(' · ');
+      return '<button type="button" class="spine" data-shelf-book="' + item.i + '" style="--bc:' + color + ';--sh:' + h + 'px;--sw:' + w + 'px" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
+        '<span class="spine-title">' + esc(t) + '</span>' +
+        (b.author ? '<span class="spine-author">' + esc(b.author) + '</span>' : '') +
+      '</button>';
+    }
+    function groupHtml(label, sub, items, kind) {
       if (!items.length) return '';
+      const inner = kind === 'now'
+        ? '<div class="shelf-now">' + items.map(nowCard).join('') + '</div>'
+        : '<div class="spines-scroll"><div class="spines-row">' + items.map(spineBook).join('') + '</div></div>';
       return '<div class="shelf-group"><div class="shelf-group-head"><b>' + label + '</b><small>' + sub + '</small></div>' +
-        '<div class="shelf-grid">' + items.map(card).join('') + '</div></div>';
+        inner + '<div class="shelf-plank" aria-hidden="true"></div></div>';
     }
 
     function render() {
@@ -1015,7 +1069,8 @@
 
       filtersEl.innerHTML = ['全部'].concat(cats).map(c => {
         const n = c === '全部' ? all.length : all.filter(x => (x.b.cat || '其他') === c).length;
-        return '<button type="button" class="filter-chip' + (activeCat === c ? ' active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + ' ' + n + '</button>';
+        const dot = c === '全部' ? '' : '<i class="chip-dot" style="background:' + (CAT_COLOR[c] || CAT_COLOR['其他']) + '"></i>';
+        return '<button type="button" class="filter-chip' + (activeCat === c ? ' active' : '') + '" data-cat="' + esc(c) + '">' + dot + esc(c) + ' ' + n + '</button>';
       }).join('');
 
       const q = keyword.trim().toLowerCase();
@@ -1026,7 +1081,7 @@
       }
       const reading = filtered.filter(x => x.b.status === '在读');
       const read = filtered.filter(x => x.b.status !== '在读');
-      let html = groupHtml('正在读', reading.length + ' 本', reading);
+      let html = groupHtml('正在读', reading.length + ' 本', reading, 'now');
       const byYear = {};
       read.forEach(x => {
         const m = String(x.b.date || '').match(/(\d{4})/);
@@ -1034,7 +1089,7 @@
         (byYear[y] = byYear[y] || []).push(x);
       });
       Object.keys(byYear).sort((a, b) => (a === '更早' ? 1 : b === '更早' ? -1 : b.localeCompare(a))).forEach(y => {
-        html += groupHtml(y ? y + ' 年读完' : '更早读完', byYear[y].length + ' 本', byYear[y]);
+        html += groupHtml(y ? y + ' 年读完' : '更早读完', byYear[y].length + ' 本', byYear[y], 'spines');
       });
       root.innerHTML = html;
     }
@@ -1050,7 +1105,7 @@
       let body = '';
       if (b.quote) body += '<div class="book-modal-quote">“' + esc(b.quote) + '”</div>';
       String(b.note || '').split(/\n+/).filter(p => p.trim()).forEach(p => { body += '<p>' + esc(p) + '</p>'; });
-      if (!body) body = '<p>这本书读完了，感受还在慢慢整理。</p>';
+      if (!body) body = '<p>' + (b.status === '在读' ? '正在读这本书，读完后会把感受记在这里。' : '这本书读完了，感受还在慢慢整理。') + '</p>';
       modalBody.innerHTML = body;
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
