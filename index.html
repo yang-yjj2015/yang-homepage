@@ -228,6 +228,30 @@
   .video-body h4{font-family:var(--serif);font-size:16.5px;line-height:1.5;margin-bottom:6px}
   .video-body p{font-size:12.5px;color:var(--ink-faint)}
 
+  /* 育儿随笔 */
+  .essay-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:54px 0 22px}
+  .essay-head h3{font-family:var(--serif);font-size:22px;font-weight:900}
+  .essay-head span{font-size:13.5px;color:var(--ink-soft)}
+  .essay-list{border-top:1px solid var(--line)}
+  .essay-item{display:grid;grid-template-columns:96px 1fr auto;gap:24px;align-items:center;padding:24px 6px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s,padding-left .2s}
+  .essay-item:hover{background:rgba(255,253,249,.85);padding-left:16px}
+  .essay-date{font-size:12.5px;color:var(--ink-faint);letter-spacing:.04em}
+  .essay-date b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:700;line-height:1.25}
+  .essay-item h4{font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:4px;transition:color .2s}
+  .essay-item:hover h4{color:var(--copper)}
+  .essay-item p{font-size:13.5px;color:var(--ink-soft)}
+  .essay-badge{display:inline-block;font-size:11.5px;color:var(--copper);background:var(--copper-soft);padding:2px 10px;border-radius:999px;margin-bottom:8px}
+  .essay-arrow{font-size:18px;color:var(--ink-faint);transition:transform .2s,color .2s}
+  .essay-item:hover .essay-arrow{transform:translateX(4px);color:var(--copper)}
+  .essay-modal{position:fixed;inset:0;z-index:90;background:rgba(28,33,38,.5);display:none;align-items:center;justify-content:center;padding:24px}
+  .essay-modal.open{display:flex}
+  .essay-modal-card{background:var(--paper);border-radius:22px;max-width:680px;width:100%;max-height:84vh;overflow:auto;padding:42px 42px 36px;position:relative;box-shadow:0 24px 60px rgba(28,33,38,.25)}
+  .essay-modal-meta{font-size:12.5px;color:var(--copper);letter-spacing:.04em;margin-bottom:10px}
+  .essay-modal-card h3{font-family:var(--serif);font-size:25px;line-height:1.45;margin-bottom:20px}
+  .essay-modal-card p{font-size:15.5px;color:var(--ink-soft);line-height:1.95;margin-bottom:16px}
+  .essay-modal-close{position:absolute;top:16px;right:18px;border:0;background:var(--copper-soft);color:var(--copper);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;transition:background .2s,color .2s}
+  .essay-modal-close:hover{background:var(--copper);color:#fff}
+
   /* 联系 */
   .contact{background:var(--ink);color:#fff;border-radius:28px;padding:56px 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;overflow:hidden}
   .contact::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(176,94,42,.38),transparent 68%)}
@@ -294,6 +318,10 @@
     .post-date b{font-size:19px}
     .case{grid-template-columns:1fr;gap:8px}
     .case-no{font-size:22px}
+    .essay-item{grid-template-columns:68px 1fr;gap:14px}
+    .essay-arrow{display:none}
+    .essay-date b{font-size:19px}
+    .essay-modal-card{padding:36px 24px 28px}
   }
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
@@ -570,7 +598,7 @@
         <div class="sec-kicker">Family</div>
         <h2 class="sec-title">家庭日常视频记录和教育</h2>
       </div>
-      <p class="sec-sub">工作之外的另一重身份：一位 6 岁孩子的爸爸。这里用视频和文字记录家庭日常，也分享教育孩子的心得。</p>
+      <p class="sec-sub">工作之外的另一重身份：一位 6 岁孩子的爸爸。这里用视频和文字记录家庭日常，也分享教育孩子的心得，每周一篇育儿随笔。</p>
     </div>
     <div class="parenting-grid">
       <div class="parenting-text reveal">
@@ -639,6 +667,13 @@
         </div>
       </a>
     </div>
+
+    <!-- 育儿随笔 -->
+    <div class="essay-head reveal" id="essays">
+      <h3>育儿随笔</h3>
+      <span>每周更新一篇 · 陪孩子长大的真实心得，点开可读全文</span>
+    </div>
+    <div class="essay-list reveal" id="parentingEssays"></div>
   </div>
 </section>
 
@@ -690,6 +725,15 @@
     <div>© <span id="year"></span> Yang · 一步一个脚印地前行</div>
   </div>
 </footer>
+
+<div class="essay-modal" id="essayModal" role="dialog" aria-modal="true" aria-label="育儿随笔全文">
+  <div class="essay-modal-card">
+    <button class="essay-modal-close" id="essayModalClose" aria-label="关闭">×</button>
+    <div class="essay-modal-meta" id="essayModalMeta"></div>
+    <h3 id="essayModalTitle"></h3>
+    <div id="essayModalBody"></div>
+  </div>
+</div>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -747,6 +791,77 @@
       }
     });
   });
+
+  // ===== 育儿随笔（每周一篇）=====
+  // 以后新增文章：把新的一条放在数组【最前面】，date 写 "年-月-日"，content 里段落之间空一行即可。
+  const parentingEssays = [
+    {
+      date: "2027-01-01",
+      title: "写在前面：为什么我想每周写一篇育儿随笔",
+      summary: "陪孩子长大的过程，也是重新认识自己的过程。把每周的心得记下来，既是复盘，也是提醒。",
+      content: "工作之外，我最重要的身份是一位 6 岁孩子的爸爸。孩子一天天长大，每天都有新的问题抛给我：为什么天是蓝的？为什么别的小朋友不跟我玩？我说的话他为什么不愿意听？\n\n很多问题当时答不好，事后才想明白。所以我决定每周写一篇育儿随笔，把这一周和孩子相处的一点心得记下来——读到的书、试过的方法、踩过的坑，都如实写。\n\n教育孩子没有标准答案，我也在学。写下来，是给自己提个醒：先做好自己，再陪他长大。"
+    },
+    {
+      date: "2026-12-25",
+      title: "一起立规矩，一起守规矩",
+      summary: "规矩不是给孩子一个人定的。大人先做到，孩子才会把规矩当成约定，而不是命令。",
+      content: "6 岁正是立规矩的时候。以前我们家的规矩常常是「我说了算」：九点前上床、玩具收好、每天看屏幕二十分钟。可孩子嘴上答应，转头就忘。\n\n后来我换了做法：定规矩的时候让他一起参与，写下来贴在家里；更重要的是，大人也一起遵守。说好吃饭不看手机，我就把手机放到一边；说好周末去公园，就不临时爽约。\n\n孩子其实很讲道理，前提是他看到的是一视同仁。规矩不是命令，是我们一起说好的约定。"
+    },
+    {
+      date: "2026-12-18",
+      title: "孩子闹情绪时，我们先做什么",
+      summary: "先接住情绪，再处理事情。蹲下来听他说完，比讲一百句道理都有用。",
+      content: "孩子发脾气的时候，大人最容易被点燃。前阵子他因为拼图拼不好，把积木全推到了地上。我第一反应是批评，话到嘴边又忍住了。\n\n我蹲下来问他：「是不是拼了很久没拼上，很着急？」他点点头，眼泪一下就出来了。等情绪过去，我们一起把拼图重新拼好，他自己说下次要慢慢来。\n\n先接住情绪，再处理事情。这个顺序，我在书里读过很多次，真正做到却不容易，还得一遍遍练。"
+    }
+  ];
+
+  (function () {
+    const list = document.getElementById('parentingEssays');
+    const modal = document.getElementById('essayModal');
+    if (!list || !modal) return;
+    const metaEl = document.getElementById('essayModalMeta');
+    const titleEl = document.getElementById('essayModalTitle');
+    const bodyEl = document.getElementById('essayModalBody');
+    const closeBtn = document.getElementById('essayModalClose');
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const splitDate = (input) => {
+      const d = String(input || '').trim().replace(/[.\/]/g, '-');
+      const m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (m) return { year: m[1], md: ('0' + m[2]).slice(-2) + '.' + ('0' + m[3]).slice(-2) };
+      return { year: '', md: d };
+    };
+    list.innerHTML = parentingEssays.map((it, i) => {
+      const d = splitDate(it.date);
+      return '<div class="essay-item" role="button" tabindex="0" data-essay="' + i + '">' +
+        '<div class="essay-date">' + esc(d.year) + '<b>' + esc(d.md) + '</b></div>' +
+        '<div>' + (i === 0 ? '<span class="essay-badge">最新更新</span>' : '') +
+        '<h4>' + esc(it.title) + '</h4><p>' + esc(it.summary || '') + '</p></div>' +
+        '<div class="essay-arrow">→</div></div>';
+    }).join('');
+    function openEssay(i) {
+      const it = parentingEssays[i];
+      if (!it) return;
+      const d = splitDate(it.date);
+      metaEl.textContent = [d.year, d.md].filter(Boolean).join(' · ') + ' · 育儿随笔';
+      titleEl.textContent = it.title || '';
+      bodyEl.innerHTML = String(it.content || it.summary || '').split(/\n+/).filter(p => p.trim()).map(p => '<p>' + esc(p) + '</p>').join('');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeEssay() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+    list.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-essay]');
+      if (el) openEssay(Number(el.getAttribute('data-essay')));
+    });
+    list.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const el = e.target.closest('[data-essay]');
+      if (el) { e.preventDefault(); openEssay(Number(el.getAttribute('data-essay'))); }
+    });
+    closeBtn.addEventListener('click', closeEssay);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeEssay(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEssay(); });
+  })();
 </script>
 </body>
 </html>
