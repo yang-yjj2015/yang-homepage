@@ -582,40 +582,7 @@
       </div>
       <p class="sec-sub">记录当下的思考：工作方法、行业观察，以及日常的一点体会。<br><span style="color:var(--copper);font-weight:500">每周更新一篇工作与生活的记录。</span></p>
     </div>
-    <div class="posts reveal">
-      <a class="post" href="#contact">
-        <div class="post-date">2027<b>01.01</b></div>
-        <div>
-          <h3>你不知道的东西，恰恰是你不会去学的</h3>
-          <p>你需要学习的东西，恰恰是你不知道的东西，而正因为你不知道，所以你根本不会去学习它，甚至意识不到它的存在。持续的学习可以让我们获得源源不断的知识，更能一点一点扩展我们的认知边界，让我们不再被自己的认知束缚，看到越来越多原本看不见的东西。</p>
-        </div>
-        <div class="post-arrow">→</div>
-      </a>
-      <a class="post" href="#contact">
-        <div class="post-date">2026<b>12.20</b></div>
-        <div>
-          <h3>反思 + 总结 + 行动：一年下来，真正有用的是什么</h3>
-          <p>年底做总结时，我为什么不再谈意志力，而开始谈过程和小目标。</p>
-        </div>
-        <div class="post-arrow">→</div>
-      </a>
-      <a class="post" href="#contact">
-        <div class="post-date">2026<b>11.05</b></div>
-        <div>
-          <h3>工业品销售里，客户最在意的往往不是价格</h3>
-          <p>一次项目复盘的体会：把不确定讲清楚，比把价格讲低更有说服力。</p>
-        </div>
-        <div class="post-arrow">→</div>
-      </a>
-      <a class="post" href="#contact">
-        <div class="post-date">2026<b>09.18</b></div>
-        <div>
-          <h3>带团队之后才明白：过程比终点更能让人满足</h3>
-          <p>目标拆成子目标之后，团队的状态发生了什么变化。</p>
-        </div>
-        <div class="post-arrow">→</div>
-      </a>
-    </div>
+    <div class="essay-list reveal" id="articleList"></div>
   </div>
 </section>
 
@@ -821,6 +788,15 @@
   </div>
 </footer>
 
+<div class="essay-modal" id="articleModal" role="dialog" aria-modal="true" aria-label="文章全文">
+  <div class="essay-modal-card">
+    <button class="essay-modal-close" id="articleModalClose" aria-label="关闭">×</button>
+    <div class="essay-modal-meta" id="articleModalMeta"></div>
+    <h3 id="articleModalTitle"></h3>
+    <div id="articleModalBody"></div>
+  </div>
+</div>
+
 <div class="essay-modal" id="essayModal" role="dialog" aria-modal="true" aria-label="育儿随笔全文">
   <div class="essay-modal-card">
     <button class="essay-modal-close" id="essayModalClose" aria-label="关闭">×</button>
@@ -896,6 +872,87 @@
       }
     });
   });
+
+  // ===== 文章与记录 =====
+  // 以后新增文章：把新的一条放在数组【最前面】，date 写 "年-月-日"，content 里段落之间空一行即可。
+  const articles = [
+    {
+      date: "2027-01-01",
+      tag: "学习思考",
+      title: "你不知道的东西，恰恰是你不会去学的",
+      summary: "真正需要学习的东西，往往是我们不知道自己不知道的。持续学习，就是在一点点扩展认知边界。",
+      content: "你需要学习的东西，恰恰是你不知道的东西，而正因为你不知道，所以你根本不会去学习它，甚至意识不到它的存在。\n\n持续的学习可以让我们获得源源不断的知识，更能一点一点扩展我们的认知边界，让我们不再被自己的认知束缚，看到越来越多原本看不见的东西。\n\n所以，保持学习不只是为了多掌握一项技能，更是为了让自己有机会发现那些原本「看不见」的问题。知道得越多，越知道自己还有多少不知道。"
+    },
+    {
+      date: "2026-12-20",
+      tag: "年度复盘",
+      title: "反思 + 总结 + 行动：一年下来，真正有用的是什么",
+      summary: "年底做总结时，我为什么不再谈意志力，而开始谈过程和小目标。",
+      content: "又到年底，很多人在写总结时会先怪自己：这一年坚持得不够，意志力不行。我以前也这样想过，但后来发现，把问题归到意志力上，除了让人沮丧，并没有让下一年变得更好。\n\n真正有用的，是把「反思、总结、行动」分开看。反思是不带评判地回看发生了什么；总结是从中找出反复出现的规律；行动则是把规律变成一个接下来可以做到的小目标。\n\n意志力管不了一整年，但一个清楚的小目标、一段可执行的流程，可以。第二年再回头看，真正带来变化的，往往不是某次下定决心，而是那些被拆小、被重复执行的日常。"
+    },
+    {
+      date: "2026-11-05",
+      tag: "行业观察",
+      title: "工业品销售里，客户最在意的往往不是价格",
+      summary: "一次项目复盘的体会：把不确定讲清楚，比把价格讲低更有说服力。",
+      content: "一次项目复盘让我重新理解了客户口中的「贵」。甲方并不是单纯在压价，他们真正担心的是：交期会不会拖、质量稳不稳定、出了问题有没有人负责。和价格相比，这些不确定性更让人睡不好觉。\n\n所以销售最容易犯的错，是一被问价格就急着降，而不是去谈技术、谈方案、谈服务。可客户心里的不确定没有消除，降下去的每一分钱，换来的也只是暂时的犹豫。\n\n后来我换了个顺序：先把风险讲透，把能确认的写清楚，把不确定的部分也提前说明，再谈价格。客户发现你不但没有回避问题，还替他想在了前面，反而更容易往下谈。工业品的项目周期长，信任比低价更能决定一单能不能成。"
+    },
+    {
+      date: "2026-09-18",
+      tag: "管理笔记",
+      title: "带团队之后才明白：过程比终点更能让人满足",
+      summary: "目标拆成子目标之后，团队的状态发生了什么变化。",
+      content: "刚带团队时，我最关注的是终点：季度目标、项目节点、最后的结果。目标很清楚，但团队的气氛常常是紧的——大家盯着那个大数字，却不知道下一周该从哪一步开始。\n\n后来我试着把大目标拆成一段段看得见的小目标，每周对一次进度，也把卡住的地方拿出来一起解决。同样的终点，走法不一样了：有人开始主动认领，有人愿意说出自己遇到的问题，氛围轻松了很多。\n\n带团队之后才明白，终点当然重要，但让人真正有成就感的，是一路上能看见自己在往前走。过程不是终点的附属品，它本身就是团队成长的地方。"
+    }
+  ];
+
+  (function () {
+    const list = document.getElementById('articleList');
+    const modal = document.getElementById('articleModal');
+    if (!list || !modal) return;
+    const metaEl = document.getElementById('articleModalMeta');
+    const titleEl = document.getElementById('articleModalTitle');
+    const bodyEl = document.getElementById('articleModalBody');
+    const closeBtn = document.getElementById('articleModalClose');
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const splitDate = (input) => {
+      const d = String(input || '').trim().replace(/[.\/]/g, '-');
+      const m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (m) return { year: m[1], md: ('0' + m[2]).slice(-2) + '.' + ('0' + m[3]).slice(-2) };
+      return { year: '', md: d };
+    };
+    list.innerHTML = articles.map((it, i) => {
+      const d = splitDate(it.date);
+      return '<div class="essay-item" role="button" tabindex="0" data-article="' + i + '">' +
+        '<div class="essay-date">' + esc(d.year) + '<b>' + esc(d.md) + '</b></div>' +
+        '<div>' + (i === 0 ? '<span class="essay-badge">最新更新</span>' : '') +
+        '<h4>' + esc(it.title) + '</h4><p>' + esc(it.summary || '') + '</p></div>' +
+        '<div class="essay-arrow">→</div></div>';
+    }).join('');
+    function openArticle(i) {
+      const it = articles[i];
+      if (!it) return;
+      const d = splitDate(it.date);
+      metaEl.textContent = [d.year, d.md, it.tag || '文章与记录'].filter(Boolean).join(' · ');
+      titleEl.textContent = it.title || '';
+      bodyEl.innerHTML = String(it.content || it.summary || '').split(/\n+/).filter(p => p.trim()).map(p => '<p>' + esc(p) + '</p>').join('');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeArticle() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+    list.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-article]');
+      if (el) openArticle(Number(el.getAttribute('data-article')));
+    });
+    list.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const el = e.target.closest('[data-article]');
+      if (el) { e.preventDefault(); openArticle(Number(el.getAttribute('data-article'))); }
+    });
+    closeBtn.addEventListener('click', closeArticle);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeArticle(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArticle(); });
+  })();
 
   // ===== 育儿随笔（每周一篇）=====
   // 以后新增文章：把新的一条放在数组【最前面】，date 写 "年-月-日"，content 里段落之间空一行即可。
