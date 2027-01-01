@@ -175,6 +175,50 @@
   .book .author{font-size:12.5px;color:var(--ink-faint);margin-bottom:12px}
   .book p{font-size:13.5px;color:var(--ink-soft);line-height:1.75;flex:1}
 
+  /* 我的书架 */
+  .featured-label{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--copper);font-weight:600;letter-spacing:.08em;margin:-10px 0 18px}
+  .featured-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .shelf{margin-top:52px;padding-top:44px;border-top:1px solid var(--line)}
+  .shelf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .shelf-head h3{font-family:var(--serif);font-size:26px;font-weight:900;line-height:1.3}
+  .shelf-head p{font-size:13.5px;color:var(--ink-soft)}
+  .shelf-stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .shelf-stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:9px 18px;font-size:13px;color:var(--ink-soft)}
+  .shelf-stat b{font-family:var(--serif);font-size:21px;color:var(--ink);margin-right:3px}
+  .shelf-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+  .shelf-filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filter-chip{border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);padding:6px 14px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:var(--sans);transition:background .2s,border-color .2s,color .2s}
+  .filter-chip:hover{border-color:var(--steel);color:var(--ink)}
+  .filter-chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .shelf-search{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-family:var(--sans);color:var(--ink);width:210px;outline:none;transition:border-color .2s}
+  .shelf-search:focus{border-color:var(--steel)}
+  .shelf-group{margin-top:28px}
+  .shelf-group-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .shelf-group-head b{font-family:var(--serif);font-size:18px}
+  .shelf-group-head small{font-size:12.5px;color:var(--ink-faint)}
+  .shelf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .shelf-book{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:19px 18px 15px 22px;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:168px;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .shelf-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--bc,var(--copper))}
+  .shelf-book:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cdd8d8}
+  .shelf-book:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+  .shelf-cat{font-size:11.5px;color:var(--bc,var(--copper));font-weight:700;letter-spacing:.05em;margin-bottom:7px}
+  .shelf-book h4{font-family:var(--serif);font-size:16.5px;line-height:1.45;margin-bottom:3px}
+  .shelf-author{font-size:12px;color:var(--ink-faint);margin-bottom:9px}
+  .shelf-note{font-size:13px;color:var(--ink-soft);line-height:1.7;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .shelf-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11.5px;color:var(--ink-faint)}
+  .shelf-stars{color:var(--copper);letter-spacing:1px;font-size:12px}
+  .shelf-empty{text-align:center;color:var(--ink-soft);font-size:14px;padding:28px;border:1px dashed var(--line);border-radius:16px;margin-top:22px}
+  .book-modal{position:fixed;inset:0;z-index:95;background:rgba(28,33,38,.5);display:none;align-items:center;justify-content:center;padding:24px}
+  .book-modal.open{display:flex}
+  .book-modal-card{background:var(--paper);border-radius:22px;max-width:640px;width:100%;max-height:84vh;overflow:auto;padding:42px 42px 36px;position:relative;box-shadow:0 24px 60px rgba(28,33,38,.25)}
+  .book-modal-meta{font-size:12.5px;color:var(--copper);letter-spacing:.04em;margin-bottom:10px}
+  .book-modal-card h3{font-family:var(--serif);font-size:25px;line-height:1.45;margin-bottom:4px}
+  .book-modal-author{font-size:13px;color:var(--ink-faint);margin-bottom:20px}
+  .book-modal-body p{font-size:15.5px;color:var(--ink-soft);line-height:1.95;margin-bottom:16px}
+  .book-modal-quote{border-left:3px solid var(--copper);padding:4px 0 4px 18px;margin:0 0 16px;font-family:var(--serif);font-size:16.5px;color:var(--ink);line-height:1.9}
+  .book-modal-close{position:absolute;top:16px;right:18px;border:0;background:var(--copper-soft);color:var(--copper);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;transition:background .2s,color .2s}
+  .book-modal-close:hover{background:var(--copper);color:#fff}
+
   /* 家庭教育 */
   .parenting-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
   .parenting-text p{color:var(--ink-soft);font-size:15.5px;margin-bottom:18px}
@@ -322,6 +366,12 @@
     .essay-arrow{display:none}
     .essay-date b{font-size:19px}
     .essay-modal-card{padding:36px 24px 28px}
+    .shelf-grid{grid-template-columns:repeat(2,1fr)}
+    .shelf-search{width:100%}
+    .book-modal-card{padding:36px 24px 28px}
+  }
+  @media (max-width:560px){
+    .shelf-grid{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
@@ -547,8 +597,9 @@
         <div class="sec-kicker">Bookshelf</div>
         <h2 class="sec-title">我的书单</h2>
       </div>
-      <p class="sec-sub">影响过我的几本书：财富与思维、专业能力、销售、行业认知，还有做父母这件事。</p>
+      <p class="sec-sub">影响过我的几本书，以及读过的每一本。读过的书，都慢慢收进下面的书架里。</p>
     </div>
+    <div class="featured-label reveal">我最想推荐的几本</div>
     <div class="books">
       <article class="book reveal">
         <div class="book-spine"></div>
@@ -586,6 +637,20 @@
         <div class="author">凯瑟琳·M. 皮特曼</div>
         <p>从脑科学看焦虑的根源：读懂杏仁核的运作方式，用睡眠、运动和认知的方法把它慢慢“调安静”。情绪稳了，工作和家庭都更从容。</p>
       </article>
+    </div>
+
+    <!-- 我的书架：读过的书 -->
+    <div class="shelf reveal">
+      <div class="shelf-head">
+        <h3>我的书架</h3>
+        <p>读过的书都收在这里，慢慢攒满一面墙</p>
+      </div>
+      <div class="shelf-stats" id="shelfStats"></div>
+      <div class="shelf-tools">
+        <div class="shelf-filters" id="shelfFilters"></div>
+        <input class="shelf-search" id="shelfSearch" type="search" placeholder="搜书名 / 作者 / 关键词" aria-label="搜索读过的书">
+      </div>
+      <div id="shelfContent"></div>
     </div>
   </div>
 </section>
@@ -735,6 +800,16 @@
   </div>
 </div>
 
+<div class="book-modal" id="bookModal" role="dialog" aria-modal="true" aria-label="读书笔记">
+  <div class="book-modal-card">
+    <button class="book-modal-close" id="bookModalClose" aria-label="关闭">×</button>
+    <div class="book-modal-meta" id="bookModalMeta"></div>
+    <h3 id="bookModalTitle"></h3>
+    <div class="book-modal-author" id="bookModalAuthor"></div>
+    <div class="book-modal-body" id="bookModalBody"></div>
+  </div>
+</div>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -861,6 +936,142 @@
     closeBtn.addEventListener('click', closeEssay);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeEssay(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEssay(); });
+  })();
+
+  // ===== 我的书架（读完一本，就在 bookshelf 数组最前面加一条）=====
+  // 字段：title 书名 / author 作者 / cat 分类 / status "读过" 或 "在读" / date "2026.12" / rating 1-5（可空）/ note 一句话感受（可空）/ quote 摘录（可空）
+  // 分类可选：商业销售、历史、心理、育儿、成长、文学、其他
+  const bookshelf = [
+    { title: "《纳瓦尔宝典》", author: "埃里克·乔根森", cat: "成长", status: "读过", date: "2026.11", rating: 5,
+      note: "关于财富、判断力和幸福的思考。很多句子会让你停下来，重新想一想自己在追求什么。",
+      quote: "财富是睡后还能带来收入的东西；把自己产品化，是普通人最靠谱的杠杆。" },
+    { title: "《刻意练习》", author: "安德斯·艾利克森", cat: "成长", status: "读过", date: "2026.10", rating: 5,
+      note: "能力不是靠时间堆出来的，而是靠有目标、有反馈的练习练出来的。进步的方法比努力本身更重要。" },
+    { title: "《反直觉销售》", author: "科林·戈金斯、加勒特·布朗", cat: "商业销售", status: "在读", date: "2027.01", rating: 5,
+      note: "顶级销售不是强势推销，而是做真实的自己、坦诚合作、敢于承认「不知道」。和工业品项目式销售很对路。" },
+    { title: "《芯片战争》", author: "克里斯·米勒", cat: "历史", status: "读过", date: "2026.09", rating: 4,
+      note: "一部半导体产业发展史。做进口工业品，理解全球供应链和技术竞争，这本书给了一个很有厚度的视角。" },
+    { title: "《家庭的觉醒》", author: "沙法丽·萨巴瑞", cat: "育儿", status: "读过", date: "2026.08", rating: 5,
+      note: "教育的起点不是改变孩子，而是觉察自己。做父母的人都值得读一读，先安顿好自己，再陪伴孩子。" },
+    { title: "《重塑杏仁核》", author: "凯瑟琳·M. 皮特曼", cat: "心理", status: "读过", date: "2026.12", rating: 4,
+      note: "从脑科学看焦虑的根源：读懂杏仁核的运作方式，用睡眠、运动和认知的方法把它慢慢“调安静”。情绪稳了，工作和家庭都更从容。" }
+  ];
+
+  (function () {
+    const root = document.getElementById('shelfContent');
+    const statsEl = document.getElementById('shelfStats');
+    const filtersEl = document.getElementById('shelfFilters');
+    const searchEl = document.getElementById('shelfSearch');
+    const modal = document.getElementById('bookModal');
+    if (!root || !statsEl || !filtersEl || !modal) return;
+    const modalMeta = document.getElementById('bookModalMeta');
+    const modalTitle = document.getElementById('bookModalTitle');
+    const modalAuthor = document.getElementById('bookModalAuthor');
+    const modalBody = document.getElementById('bookModalBody');
+    const modalClose = document.getElementById('bookModalClose');
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const CAT_COLOR = { "商业销售": "#b05e2a", "历史": "#1f4e57", "心理": "#6f5a8f", "育儿": "#4f7d5c", "成长": "#8a7a5c", "文学": "#9a5a5a", "其他": "#7b8288" };
+    const CAT_ORDER = ["商业销售", "历史", "心理", "育儿", "成长", "文学", "其他"];
+    const stars = (n) => { n = Number(n) || 0; if (!n) return ''; return '★'.repeat(Math.min(5, n)) + '☆'.repeat(Math.max(0, 5 - n)); };
+    let activeCat = '全部';
+    let keyword = '';
+
+    function matchesQuery(b, q) {
+      if (!q) return true;
+      return [b.title, b.author, b.cat, b.note, b.quote].join(' ').toLowerCase().indexOf(q) !== -1;
+    }
+    function card(item) {
+      const b = item.b;
+      const color = CAT_COLOR[b.cat] || CAT_COLOR['其他'];
+      const statusTag = b.status === '在读' ? ' · 在读' : '';
+      return '<div class="shelf-book" role="button" tabindex="0" data-shelf-book="' + item.i + '" style="--bc:' + color + '">' +
+        '<div class="shelf-cat">' + esc(b.cat || '其他') + statusTag + '</div>' +
+        '<h4>' + esc(b.title) + '</h4>' +
+        '<div class="shelf-author">' + esc(b.author || '') + '</div>' +
+        '<p class="shelf-note">' + esc(b.note || '读完这本书，感受还在慢慢整理。') + '</p>' +
+        '<div class="shelf-foot"><span>' + esc(b.date || '') + (b.status === '在读' ? ' 在读' : ' 读完') + '</span><span class="shelf-stars">' + stars(b.rating) + '</span></div>' +
+        '</div>';
+    }
+    function groupHtml(label, sub, items) {
+      if (!items.length) return '';
+      return '<div class="shelf-group"><div class="shelf-group-head"><b>' + label + '</b><small>' + sub + '</small></div>' +
+        '<div class="shelf-grid">' + items.map(card).join('') + '</div></div>';
+    }
+
+    function render() {
+      const all = bookshelf.map((b, i) => ({ b, i }));
+      const readCount = all.filter(x => x.b.status !== '在读').length;
+      const readingCount = all.filter(x => x.b.status === '在读').length;
+      const cats = CAT_ORDER.filter(c => all.some(x => (x.b.cat || '其他') === c));
+      statsEl.innerHTML =
+        '<div class="shelf-stat"><b>' + readCount + '</b>已读</div>' +
+        '<div class="shelf-stat"><b>' + readingCount + '</b>在读</div>' +
+        '<div class="shelf-stat"><b>' + cats.length + '</b>个主题</div>';
+
+      filtersEl.innerHTML = ['全部'].concat(cats).map(c => {
+        const n = c === '全部' ? all.length : all.filter(x => (x.b.cat || '其他') === c).length;
+        return '<button type="button" class="filter-chip' + (activeCat === c ? ' active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + ' ' + n + '</button>';
+      }).join('');
+
+      const q = keyword.trim().toLowerCase();
+      const filtered = all.filter(x => (activeCat === '全部' || (x.b.cat || '其他') === activeCat) && matchesQuery(x.b, q));
+      if (!filtered.length) {
+        root.innerHTML = '<div class="shelf-empty">没有找到符合条件的书，换个关键词或分类试试。</div>';
+        return;
+      }
+      const reading = filtered.filter(x => x.b.status === '在读');
+      const read = filtered.filter(x => x.b.status !== '在读');
+      let html = groupHtml('正在读', reading.length + ' 本', reading);
+      const byYear = {};
+      read.forEach(x => {
+        const m = String(x.b.date || '').match(/(\d{4})/);
+        const y = m ? m[1] : '更早';
+        (byYear[y] = byYear[y] || []).push(x);
+      });
+      Object.keys(byYear).sort((a, b) => (a === '更早' ? 1 : b === '更早' ? -1 : b.localeCompare(a))).forEach(y => {
+        html += groupHtml(y ? y + ' 年读完' : '更早读完', byYear[y].length + ' 本', byYear[y]);
+      });
+      root.innerHTML = html;
+    }
+
+    function openBook(i) {
+      const b = bookshelf[i];
+      if (!b) return;
+      const meta = [b.cat || '其他', b.status === '在读' ? '在读' : '读过', b.date ? b.date + (b.status === '在读' ? ' 起' : ' 读完') : ''].filter(Boolean).join(' · ');
+      modalMeta.textContent = meta + (b.rating ? ' · ' + '★'.repeat(Math.min(5, Number(b.rating) || 0)) : '');
+      modalTitle.textContent = b.title || '';
+      modalAuthor.textContent = b.author ? '作者：' + b.author : '';
+      let body = '';
+      if (b.quote) body += '<div class="book-modal-quote">“' + esc(b.quote) + '”</div>';
+      String(b.note || '').split(/\n+/).filter(p => p.trim()).forEach(p => { body += '<p>' + esc(p) + '</p>'; });
+      if (!body) body = '<p>这本书读完了，感受还在慢慢整理。</p>';
+      modalBody.innerHTML = body;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeBook() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+
+    root.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-shelf-book]');
+      if (el) openBook(Number(el.getAttribute('data-shelf-book')));
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const el = e.target.closest('[data-shelf-book]');
+      if (el) { e.preventDefault(); openBook(Number(el.getAttribute('data-shelf-book'))); }
+    });
+    filtersEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      activeCat = btn.getAttribute('data-cat');
+      render();
+    });
+    searchEl.addEventListener('input', () => { keyword = searchEl.value || ''; render(); });
+    modalClose.addEventListener('click', closeBook);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeBook(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBook(); });
+
+    render();
   })();
 </script>
 </body>
