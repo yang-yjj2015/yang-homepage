@@ -205,6 +205,7 @@
   .shelf-book h4{font-family:var(--serif);font-size:16.5px;line-height:1.45;margin-bottom:3px}
   .shelf-author{font-size:12px;color:var(--ink-faint);margin-bottom:9px}
   .shelf-note{font-size:13px;color:var(--ink-soft);line-height:1.7;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .shelf-note-empty{flex:1}
   .shelf-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11.5px;color:var(--ink-faint)}
   .shelf-stars{color:var(--copper);letter-spacing:1px;font-size:12px}
   .shelf-empty{text-align:center;color:var(--ink-soft);font-size:14px;padding:28px;border:1px dashed var(--line);border-radius:16px;margin-top:22px}
@@ -942,19 +943,23 @@
   // 字段：title 书名 / author 作者 / cat 分类 / status "读过" 或 "在读" / date "2026.12" / rating 1-5（可空）/ note 一句话感受（可空）/ quote 摘录（可空）
   // 分类可选：商业销售、历史、心理、育儿、成长、文学、其他
   const bookshelf = [
-    { title: "《纳瓦尔宝典》", author: "埃里克·乔根森", cat: "成长", status: "读过", date: "2026.11", rating: 5,
-      note: "关于财富、判断力和幸福的思考。很多句子会让你停下来，重新想一想自己在追求什么。",
-      quote: "财富是睡后还能带来收入的东西；把自己产品化，是普通人最靠谱的杠杆。" },
-    { title: "《刻意练习》", author: "安德斯·艾利克森", cat: "成长", status: "读过", date: "2026.10", rating: 5,
-      note: "能力不是靠时间堆出来的，而是靠有目标、有反馈的练习练出来的。进步的方法比努力本身更重要。" },
-    { title: "《反直觉销售》", author: "科林·戈金斯、加勒特·布朗", cat: "商业销售", status: "在读", date: "2027.01", rating: 5,
-      note: "顶级销售不是强势推销，而是做真实的自己、坦诚合作、敢于承认「不知道」。和工业品项目式销售很对路。" },
-    { title: "《芯片战争》", author: "克里斯·米勒", cat: "历史", status: "读过", date: "2026.09", rating: 4,
-      note: "一部半导体产业发展史。做进口工业品，理解全球供应链和技术竞争，这本书给了一个很有厚度的视角。" },
-    { title: "《家庭的觉醒》", author: "沙法丽·萨巴瑞", cat: "育儿", status: "读过", date: "2026.08", rating: 5,
-      note: "教育的起点不是改变孩子，而是觉察自己。做父母的人都值得读一读，先安顿好自己，再陪伴孩子。" },
-    { title: "《重塑杏仁核》", author: "凯瑟琳·M. 皮特曼", cat: "心理", status: "读过", date: "2026.12", rating: 4,
-      note: "从脑科学看焦虑的根源：读懂杏仁核的运作方式，用睡眠、运动和认知的方法把它慢慢“调安静”。情绪稳了，工作和家庭都更从容。" }
+    // —— 正在读 ——
+    { title: "《自洽大脑》", author: "保罗·戈德史密斯", cat: "心理", status: "在读", date: "2027.01", rating: 0, note: "" },
+    { title: "《认知心理学》", author: "", cat: "心理", status: "在读", date: "2027.01", rating: 0, note: "" },
+    // —— 2026 年读完 ——
+    { title: "《金钱心理学》", author: "摩根·豪泽尔", cat: "财富", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《请这样对待孩子的大脑》", author: "阿尔瓦罗·毕尔巴鄂", cat: "育儿", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《你就是孩子最好的玩具》", author: "金伯莉·布雷恩", cat: "育儿", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《理解人性》", author: "阿尔弗雷德·阿德勒", cat: "心理", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《12种智慧》", author: "奇普·康利", cat: "成长", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《拿铁因素》", author: "戴维·巴赫、约翰·戴维·曼恩", cat: "财富", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《销售就是要玩转情商》", author: "科林·斯坦利", cat: "商业销售", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《责任病毒》", author: "罗杰·马丁", cat: "商业销售", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《行为贝叶斯》", author: "王珞", cat: "思维", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《投资常识》", author: "伍治坚", cat: "财富", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《情绪鸡尾酒》", author: "戴维·J.P. 菲利普斯", cat: "心理", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《掌控习惯》", author: "詹姆斯·克利尔", cat: "成长", status: "读过", date: "2026", rating: 0, note: "" },
+    { title: "《不咆哮，让孩子爱上学习》", author: "田宏杰", cat: "育儿", status: "读过", date: "2026", rating: 0, note: "" }
   ];
 
   (function () {
@@ -970,8 +975,8 @@
     const modalBody = document.getElementById('bookModalBody');
     const modalClose = document.getElementById('bookModalClose');
     const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const CAT_COLOR = { "商业销售": "#b05e2a", "历史": "#1f4e57", "心理": "#6f5a8f", "育儿": "#4f7d5c", "成长": "#8a7a5c", "文学": "#9a5a5a", "其他": "#7b8288" };
-    const CAT_ORDER = ["商业销售", "历史", "心理", "育儿", "成长", "文学", "其他"];
+    const CAT_COLOR = { "商业销售": "#b05e2a", "财富": "#a8842c", "历史": "#1f4e57", "心理": "#6f5a8f", "思维": "#3f6f8f", "育儿": "#4f7d5c", "成长": "#8a7a5c", "文学": "#9a5a5a", "其他": "#7b8288" };
+    const CAT_ORDER = ["商业销售", "财富", "历史", "心理", "思维", "育儿", "成长", "文学", "其他"];
     const stars = (n) => { n = Number(n) || 0; if (!n) return ''; return '★'.repeat(Math.min(5, n)) + '☆'.repeat(Math.max(0, 5 - n)); };
     let activeCat = '全部';
     let keyword = '';
@@ -987,8 +992,8 @@
       return '<div class="shelf-book" role="button" tabindex="0" data-shelf-book="' + item.i + '" style="--bc:' + color + '">' +
         '<div class="shelf-cat">' + esc(b.cat || '其他') + statusTag + '</div>' +
         '<h4>' + esc(b.title) + '</h4>' +
-        '<div class="shelf-author">' + esc(b.author || '') + '</div>' +
-        '<p class="shelf-note">' + esc(b.note || '读完这本书，感受还在慢慢整理。') + '</p>' +
+        (b.author ? '<div class="shelf-author">' + esc(b.author) + '</div>' : '<div class="shelf-author"></div>') +
+        (b.note ? '<p class="shelf-note">' + esc(b.note) + '</p>' : '<div class="shelf-note-empty"></div>') +
         '<div class="shelf-foot"><span>' + esc(b.date || '') + (b.status === '在读' ? ' 在读' : ' 读完') + '</span><span class="shelf-stars">' + stars(b.rating) + '</span></div>' +
         '</div>';
     }
@@ -1041,6 +1046,7 @@
       modalMeta.textContent = meta + (b.rating ? ' · ' + '★'.repeat(Math.min(5, Number(b.rating) || 0)) : '');
       modalTitle.textContent = b.title || '';
       modalAuthor.textContent = b.author ? '作者：' + b.author : '';
+      modalAuthor.style.display = b.author ? '' : 'none';
       let body = '';
       if (b.quote) body += '<div class="book-modal-quote">“' + esc(b.quote) + '”</div>';
       String(b.note || '').split(/\n+/).filter(p => p.trim()).forEach(p => { body += '<p>' + esc(p) + '</p>'; });
